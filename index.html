@@ -1,61 +1,45 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <title>NarrativeLab</title>
-  <style>
-    body {
-      font-family: Arial;
-      background: #0f0f0f;
-      color: white;
-      text-align: center;
-      padding: 50px;
-    }
-    input {
-      padding: 10px;
-      width: 300px;
-      margin-top: 20px;
-    }
-    button {
-      padding: 10px 20px;
-      margin-left: 10px;
-      cursor: pointer;
-    }
-    .box {
-      margin-top: 30px;
-      padding: 20px;
-      border: 1px solid #333;
-      display: inline-block;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://wikimedia.org https://en.wikipedia.org; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>NarrativeLab: how long does a narrative live?</title>
+  <meta name="description" content="How long does a story keep people's attention? See when crypto and tech narratives peaked, how fast the crowd left (their half-life) and whether they came back, using Wikipedia readership.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16C9 15 10 4 14 4s4 9 8 11 6 1 8 1c-2 0-4 0-8 1s-4 11-8 11-5-11-12-12z' fill='%23c2410c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
 </head>
-
 <body>
-
-  <h1>🚀 NarrativeLab</h1>
-  <p>Turn ideas into crypto narratives</p>
-
-  <input id="idea" placeholder="e.g. AI + memes">
-  <button onclick="generate()">Generate</button>
-
-  <div class="box" id="output">Output will appear here</div>
-
-  <script>
-    function generate() {
-      let idea = document.getElementById("idea").value;
-
-      let result = "";
-
-      if (idea.includes("ai")) {
-        result = "MemeMind — AI-powered meme economy";
-      } else if (idea.includes("game")) {
-        result = "ChainQuest — On-chain gaming universe";
-      } else {
-        result = "SocialFi Protocol — Creator-driven economy";
-      }
-
-      document.getElementById("output").innerText = result;
-    }
-  </script>
-
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="#">NarrativeLab</a>
+    <form id="search" role="search" autocomplete="off">
+      <label for="q" id="q-label">Look up any topic</label>
+      <input id="q" type="search" maxlength="120" placeholder="e.g. Tulip mania" aria-controls="suggestions">
+      <button type="submit">Search</button>
+      <ul id="suggestions" hidden></ul>
+    </form>
+  </header>
+  <p id="status" class="status" role="status" aria-live="polite">Loading the saved data…</p>
+  <main id="main" tabindex="-1"></main>
+  <footer>
+    <section aria-labelledby="method-h">
+      <h2 id="method-h">What's being measured</h2>
+      <p><strong>This is Wikipedia readership, used as a stand-in for public attention. It isn't price, trading volume or social media activity. It isn't financial advice, and it doesn't predict anything.</strong></p>
+      <dl>
+        <dt>Daily readers</dt><dd>Human (“user”) views of one English Wikipedia article. If desktop or mobile web jumps on its own, that's treated as likely automated traffic and corrected.</dd>
+        <dt>Curve</dt><dd>The middle value of each 7 days, so a one or two day blip doesn't count.</dd>
+        <dt>Quiet level</dt><dd>The level the page is at or below on one day in five.</dd>
+        <dt>Peak</dt><dd>The highest point of the curve. “Extra attention” means readers above the quiet level.</dd>
+        <dt>Rise</dt><dd>Days from the last time extra attention was under 10% of the peak’s, up to the peak.</dd>
+        <dt>Half-life</dt><dd>Days from the peak until extra attention first fell to half. In plain words, how long until half the extra crowd left.</dd>
+        <dt>Revival</dt><dd>After the peak, falling under half, then at least doubling from that low and reaching 25% of the peak’s extra attention.</dd>
+      </dl>
+      <p>The weak spots: one huge peak can hide smaller comebacks, some articles cover way more than the narrative, and likely automated traffic that hits desktop and mobile together isn't caught. Data: <a href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/concepts/page-views.html">Wikimedia Pageviews API</a> (CC0). This project is not affiliated with or endorsed by Wikimedia or any project named here.</p>
+      <p><a href="https://github.com/beautyofhelin/NarrativeLab">Source code and full method</a> · <a href="mailto:beautyofhelin@gmail.com">Contact</a></p>
+    </section>
+  </footer>
+  <noscript><p class="status">NarrativeLab needs JavaScript to draw the curves.</p></noscript>
+  <script type="module" src="./src/app.js"></script>
 </body>
 </html>
