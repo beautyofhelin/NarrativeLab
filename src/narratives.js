@@ -1,0 +1,25 @@
+// The narratives on the front page: a short label, the exact English Wikipedia
+// article, and a note where the article is wider or narrower than the label.
+export const NARRATIVES = [
+  { label: 'ICOs', title: 'Initial coin offering' },
+  { label: 'Dogecoin', title: 'Dogecoin' },
+  { label: 'Stablecoins', title: 'Stablecoin' },
+  { label: 'DeFi', title: 'Decentralized finance' },
+  { label: 'NFTs', title: 'Non-fungible token' },
+  { label: 'GameStop squeeze', title: 'GameStop short squeeze', note: 'The page was created during the squeeze, so its start cannot be seen.' },
+  { label: 'Shiba Inu', title: 'Shiba Inu (cryptocurrency)' },
+  { label: 'Solana', title: 'Solana (blockchain platform)', note: 'Covers the whole network, not one theme on it.' },
+  { label: 'Metaverse', title: 'Metaverse', note: 'Covers the idea in general, including fiction and games, not only tokens.' },
+  { label: 'Web3', title: 'Web3' },
+  { label: 'Play-to-earn', title: 'Blockchain game', note: '“Play-to-earn” redirects to the wider article on blockchain games.' },
+  { label: 'Memecoins', title: 'Meme coin' },
+  { label: 'ChatGPT', title: 'ChatGPT' },
+  { label: 'AI (all of it)', title: 'Artificial intelligence', note: 'A very wide article that was widely read long before the current AI wave.' },
+  { label: 'Pump.fun', title: 'Pump.fun' },
+  { label: 'Prediction markets', title: 'Prediction market' },
+  { label: 'DeepSeek', title: 'DeepSeek' },
+  { label: 'Vibe coding', title: 'Vibe coding' },
+  { label: 'AI agents', title: 'AI agent' },
+  { label: 'Quantum computing', title: 'Quantum computing', note: 'Covers the whole research field.' },
+  { label: 'Post-quantum crypto', title: 'Post-quantum cryptography', note: 'Cryptography in general, not one blockchain.' },
+];
