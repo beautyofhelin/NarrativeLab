@@ -22,7 +22,7 @@ button { padding: 8px 14px; border: 1px solid var(--ink); border-radius: 4px; ba
 button:hover { background: #fff; }
 button[aria-pressed="true"], #search button { background: var(--ink); color: var(--paper); }
 #suggestions { position: absolute; top: 100%; left: 0; right: 0; z-index: 5; list-style: none; margin: 4px 0 0; padding: 4px; background: var(--card); border: 1px solid var(--ink); border-radius: 4px; box-shadow: 0 8px 24px rgb(0 0 0 / .15); }
-#suggestions button { width: 100%; text-align: left; border: 0; background: none; }
+#suggestions button { width: 100%; text-align: left; border: 0; background: none; color: var(--ink); }
 #suggestions button:hover, #suggestions button:focus-visible { background: var(--paper); }
 #suggestions li.note { padding: 8px 14px; color: var(--soft); }
 .status { font-size: 13px; color: var(--soft); padding-top: 8px; }
@@ -107,4 +107,10 @@ dt { font-weight: 700; } dd { margin: 0; }
   .row .fact b { display: inline; font-size: 15px; }
   dl { grid-template-columns: 1fr; }
   dd { margin-bottom: 6px; }
+}
+
+@media (max-width: 360px) {
+  .row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  .row .fact { text-align: left; grid-row: 2; }
+  .row .plot { grid-column: 1; grid-row: 3; }
 }
