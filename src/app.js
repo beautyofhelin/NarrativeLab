@@ -372,7 +372,9 @@ document.getElementById('search').addEventListener('submit', async (e) => {
   if (!text) return;
   hint('Searching…');
   const found = await suggest(text);
-  if (found) suggestions.querySelector('button')?.focus();
+  if (input.value.trim() !== text) return;
+  // Enter or the Search button opens the best match straight away, same as picking it from the list.
+  if (found && found.length) choose(found[0]);
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !suggestions.hidden) { suggestions.hidden = true; comparing = false; input.focus(); }
